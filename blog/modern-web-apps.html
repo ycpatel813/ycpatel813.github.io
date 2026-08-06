@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="A guide to building modern web applications with React, TypeScript, and cloud-native architecture." />
+    <title>Building Modern Web Apps That Scale | Yogesh Patel</title>
+    <link href="../css/tailwind.css" rel="stylesheet">
+    <script src="https://unpkg.com/react@17/umd/react.development.js"></script>
+    <script src="https://unpkg.com/react-dom@17/umd/react-dom.development.js"></script>
+    <script src="https://unpkg.com/framer-motion@10.16.4/dist/framer-motion.js"></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+    <script src="../js/ai.js"></script>
+    <script src="../js/layout.js"></script>
+</head>
+<body class="bg-black text-white font-sans">
+    <div class="absolute inset-0 -z-10 h-full w-full bg-white bg-[linear-gradient(to_right,#f0f0f0_1px,transparent_1px),linear-gradient(to_bottom,#f0f0f0_1px,transparent_1px)] bg-[size:6rem_4rem]"><div class="absolute bottom-0 left-0 right-0 top-0 bg-[radial-gradient(circle_800px_at_100%_200px,#d5c5ff,transparent)]"></div></div>
+    <div id="root"></div>
+    <script type="text/babel">
+        const { AnimatePresence, motion } = Motion;
+
+        const post = {
+            title: 'Building Modern Web Apps That Scale',
+            description: 'A guide to building modern web applications with React, TypeScript, and cloud-native architecture.',
+            date: '2023-09-15',
+            tags: ['react', 'typescript', 'web development', 'architecture'],
+            content: `
+                <p>The most successful web apps blend solid engineering practices with clear product outcomes. I build applications with React, TypeScript, and modern deployment pipelines so teams can move quickly without sacrificing quality.</p>
+                <h3 class="text-2xl font-bold mt-8 mb-4">Key themes</h3>
+                <ul class="list-disc list-inside text-gray-400">
+                    <li>Component-driven frontend design with clean state management.</li>
+                    <li>Type-safety and tooling through TypeScript.</li>
+                    <li>Backend APIs that support both web and mobile consumers.</li>
+                    <li>Automated CI/CD for continuous delivery and fast feedback.</li>
+                </ul>
+                <p>When you invest in a strong foundation, product teams can ship more confidently and scale with fewer surprises.</p>
+            `
+        };
+
+        function BlogPost() {
+            return (
+                <Layout>
+                    <div className="container mx-auto px-4 py-16">
+                        <motion.h1
+                            className="text-4xl md:text-6xl font-bold text-center mb-4"
+                            initial={{ opacity: 0, y: -50 }}
+                            animate={{ opacity: 1, y: 0 }}
+                            transition={{ duration: 0.8 }}
+                        >
+                            {post.title}
+                        </motion.h1>
+                        <div className="text-center text-gray-500 mb-12">{post.date}</div>
+
+                        <div className="max-w-4xl mx-auto" dangerouslySetInnerHTML={{ __html: post.content }}></div>
+                    </div>
+                </Layout>
+            )
+        }
+
+        ReactDOM.render(<BlogPost />, document.getElementById('root'));
+    </script>
+</body>
+</html>

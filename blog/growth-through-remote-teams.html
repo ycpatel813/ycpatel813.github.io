@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Best practices for remote-first engineering teams and distributed product delivery." />
+    <title>Growth Through Remote-First Engineering Teams | Yogesh Patel</title>
+    <link href="../css/tailwind.css" rel="stylesheet">
+    <script src="https://unpkg.com/react@17/umd/react.development.js"></script>
+    <script src="https://unpkg.com/react-dom@17/umd/react-dom.development.js"></script>
+    <script src="https://unpkg.com/framer-motion@10.16.4/dist/framer-motion.js"></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+    <script src="../js/ai.js"></script>
+    <script src="../js/layout.js"></script>
+</head>
+<body class="bg-black text-white font-sans">
+    <div class="absolute inset-0 -z-10 h-full w-full bg-white bg-[linear-gradient(to_right,#f0f0f0_1px,transparent_1px),linear-gradient(to_bottom,#f0f0f0_1px,transparent_1px)] bg-[size:6rem_4rem]"><div class="absolute bottom-0 left-0 right-0 top-0 bg-[radial-gradient(circle_800px_at_100%_200px,#d5c5ff,transparent)]"></div></div>
+    <div id="root"></div>
+    <script type="text/babel">
+        const { AnimatePresence, motion } = Motion;
+
+        const post = {
+            title: 'Growth Through Remote-First Engineering Teams',
+            description: 'Best practices for remote-first engineering teams and distributed product delivery.',
+            date: '2023-10-26',
+            tags: ['remote work', 'engineering management', 'team culture'],
+            content: `
+                <p>Leading remote teams requires clarity, strong rituals, and tools that keep everybody aligned. I’ve worked with distributed engineers to deliver complex products without sacrificing quality or velocity.</p>
+                <h3 class="text-2xl font-bold mt-8 mb-4">Focus areas</h3>
+                <ul class="list-disc list-inside text-gray-400">
+                    <li>Clear goals and iterative planning so every team member understands priorities.</li>
+                    <li>Consistent engineering practices, code reviews, and shared ownership of quality.</li>
+                    <li>Asynchronous communication with distributed collaboration tools and documentation.</li>
+                    <li>Regular mentorship, feedback, and support for career growth.</li>
+                </ul>
+                <p>With the right approach, remote-first teams become more flexible and can sustain long-term product momentum.</p>
+            `
+        };
+
+        function BlogPost() {
+            return (
+                <Layout>
+                    <div className="container mx-auto px-4 py-16">
+                        <motion.h1
+                            className="text-4xl md:text-6xl font-bold text-center mb-4"
+                            initial={{ opacity: 0, y: -50 }}
+                            animate={{ opacity: 1, y: 0 }}
+                            transition={{ duration: 0.8 }}
+                        >
+                            {post.title}
+                        </motion.h1>
+                        <div className="text-center text-gray-500 mb-12">{post.date}</div>
+
+                        <div className="max-w-4xl mx-auto" dangerouslySetInnerHTML={{ __html: post.content }}></div>
+                    </div>
+                </Layout>
+            )
+        }
+
+        ReactDOM.render(<BlogPost />, document.getElementById('root'));
+    </script>
+</body>
+</html>

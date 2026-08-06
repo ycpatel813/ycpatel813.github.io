@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="AI Engineer and Full Stack Engineer with 15+ years of experience building intelligent software, AI agents, LLM applications, cloud-native systems, and scalable developer platforms." />
+  <title>About | Yogesh Patel</title>
+  <link href="css/tailwind.css" rel="stylesheet">
+  <script src="https://unpkg.com/react@17/umd/react.development.js"></script>
+  <script src="https://unpkg.com/react-dom@17/umd/react-dom.development.js"></script>
+  <script src="https://unpkg.com/framer-motion@10.16.4/dist/framer-motion.js"></script>
+  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+  <script src="js/ai.js"></script>
+  <script src="js/layout.js"></script>
+</head>
+<body class="bg-black text-white font-sans">
+  <div class="absolute inset-0 -z-10 h-full w-full bg-white bg-[linear-gradient(to_right,#f0f0f0_1px,transparent_1px),linear-gradient(to_bottom,#f0f0f0_1px,transparent_1px)] bg-[size:6rem_4rem]"><div class="absolute bottom-0 left-0 right-0 top-0 bg-[radial-gradient(circle_800px_at_100%_200px,#d5c5ff,transparent)]"></div></div>
+  <div id="root"></div>
+  <script type="text/babel">
+    const { AnimatePresence, motion } = Motion;
+
+    function About() {
+      return (
+        <Layout>
+            <div className="container mx-auto px-4 py-16">
+            <motion.h1 
+                className="text-4xl md:text-6xl font-bold text-center mb-12"
+                initial={{ opacity: 0, y: -50 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.8 }}
+            >
+                About Me
+            </motion.h1>
+
+            <div className="space-y-12">
+                <motion.div initial={{ opacity: 0, x: -50 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.8, delay: 0.2 }}>
+                <h2 className="text-3xl font-bold mb-4">My Journey</h2>
+                <p className="text-lg">I started my career as a software engineer over 15 years ago. I've had the privilege of working with brilliant teams at startups and large enterprises, building a wide range of software products. My journey has been a continuous process of learning and adapting, from the early days of web development to the rise of cloud-native systems and now, the exciting world of artificial intelligence.</p>
+                </motion.div>
+
+                <motion.div initial={{ opacity: 0, x: 50 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.8, delay: 0.4 }}>
+                <h2 className="text-3xl font-bold mb-4">Engineering Philosophy</h2>
+                <p className="text-lg">I believe in building software that is not only functional but also elegant and maintainable. I'm a firm believer in the principles of clean code, solid architecture, and a strong testing culture. I strive to create systems that are scalable, resilient, and a pleasure to work on. I believe that the best products are built by teams that are empowered, collaborative, and have a shared sense of ownership.</p>
+                </motion.div>
+
+                <motion.div initial={{ opacity: 0, x: -50 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.8, delay: 0.6 }}>
+                <h2 className="text-3xl font-bold mb-4">The AI Transition</h2>
+                <p className="text-lg">My transition into AI was a natural evolution of my passion for building intelligent systems. I was fascinated by the potential of large language models and their ability to solve complex problems. I've since dedicated myself to mastering the art of building production-ready AI applications, from intelligent agents to sophisticated RAG systems. I'm excited to be at the forefront of this new era of software development.</p>
+                </motion.div>
+
+                <motion.div initial={{ opacity: 0, x: 50 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.8, delay: 0.8 }}>
+                <h2 className="text-3xl font-bold mb-4">Current Focus</h2>
+                <ul className="list-disc list-inside text-lg">
+                    <li>AI Agents</li>
+                    <li>OpenAI Responses API</li>
+                    <li>LangGraph</li>
+                    <li>Model Context Protocol</li>
+                    <li>RAG</li>
+                    <li>Multi-Agent Systems</li>
+                    <li>Developer Tools</li>
+                    <li>Prompt Engineering</li>
+                </ul>
+                </motion.div>
+
+                <motion.div initial={{ opacity: 0, x: -50 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.8, delay: 1.0 }}>
+                    <h2 className="text-3xl font-bold mb-4">Fun Facts</h2>
+                    <ul className="list-disc list-inside text-lg">
+                        <li>I'm an avid reader, and I'm always looking for new book recommendations.</li>
+                        <li>I'm a huge fan of open source and I'm always looking for new projects to contribute to.</li>
+                        <li>I'm a coffee enthusiast and I'm always on the lookout for the perfect cup of coffee.</li>
+                    </ul>
+                </motion.div>
+            </div>
+            </div>
+        </Layout>
+      )
+    }
+
+    ReactDOM.render(<About />, document.getElementById('root'));
+  </script>
+</body>
+</html>

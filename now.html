@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="What Yogesh Patel is doing now." />
+    <title>Now | Yogesh Patel</title>
+    <link href="css/tailwind.css" rel="stylesheet">
+    <script src="https://unpkg.com/react@17/umd/react.development.js"></script>
+    <script src="https://unpkg.com/react-dom@17/umd/react-dom.development.js"></script>
+    <script src="https://unpkg.com/framer-motion@10.16.4/dist/framer-motion.js"></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+    <script src="js/ai.js"></script>
+    <script src="js/layout.js"></script>
+</head>
+<body class="bg-black text-white font-sans">
+    <div class="absolute inset-0 -z-10 h-full w-full bg-white bg-[linear-gradient(to_right,#f0f0f0_1px,transparent_1px),linear-gradient(to_bottom,#f0f0f0_1px,transparent_1px)] bg-[size:6rem_4rem]"><div class="absolute bottom-0 left-0 right-0 top-0 bg-[radial-gradient(circle_800px_at_100%_200px,#d5c5ff,transparent)]"></div></div>
+    <div id="root"></div>
+    <script type="text/babel">
+        const { AnimatePresence, motion } = Motion;
+
+        const now = {
+            "Current Learning": "Advanced RAG techniques, Multi-agent systems with LangGraph",
+            "Books": "Attention Is All You Need, The Hundred-Page Machine Learning Book",
+            "Research": "Exploring the latest advancements in language models and their applications.",
+            "Experiments": "Building a personalized AI assistant with a unique personality.",
+            "Videos": "Watching talks from recent AI conferences and workshops.",
+            "Current Build": "A new version of my personal website with a focus on AI and interactivity.",
+        };
+
+        function Now() {
+            return (
+                <Layout>
+                    <div className="container mx-auto px-4 py-16">
+                        <motion.h1
+                            className="text-4xl md:text-6xl font-bold text-center mb-12"
+                            initial={{ opacity: 0, y: -50 }}
+                            animate={{ opacity: 1, y: 0 }}
+                            transition={{ duration: 0.8 }}
+                        >
+                            What I'm Doing Now
+                        </motion.h1>
+
+                        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                            {Object.entries(now).map(([category, content], index) => (
+                                <motion.div
+                                    key={category}
+                                    className="bg-white/10 backdrop-blur-lg rounded-lg shadow-lg p-6"
+                                    initial={{ opacity: 0, y: 50 }}
+                                    animate={{ opacity: 1, y: 0 }}
+                                    transition={{ duration: 0.5, delay: index * 0.1 }}
+                                >
+                                    <h2 className="text-2xl font-bold mb-4">{category}</h2>
+                                    <p className="text-gray-400">{content}</p>
+                                </motion.div>
+                            ))}
+                        </div>
+                    </div>
+                </Layout>
+            )
+        }
+
+        ReactDOM.render(<Now />, document.getElementById('root'));
+    </script>
+</body>
+</html>

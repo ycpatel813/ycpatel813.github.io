@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Experimental AI demos by Yogesh Patel." />
+    <title>Lab | Yogesh Patel</title>
+    <link href="css/tailwind.css" rel="stylesheet">
+    <script src="https://unpkg.com/react@17/umd/react.development.js"></script>
+    <script src="https://unpkg.com/react-dom@17/umd/react-dom.development.js"></script>
+    <script src="https://unpkg.com/framer-motion@10.16.4/dist/framer-motion.js"></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+    <script src="js/ai.js"></script>
+    <script src="js/layout.js"></script>
+</head>
+<body class="bg-black text-white font-sans">
+    <div class="absolute inset-0 -z-10 h-full w-full bg-white bg-[linear-gradient(to_right,#f0f0f0_1px,transparent_1px),linear-gradient(to_bottom,#f0f0f0_1px,transparent_1px)] bg-[size:6rem_4rem]"><div class="absolute bottom-0 left-0 right-0 top-0 bg-[radial-gradient(circle_800px_at_100%_200px,#d5c5ff,transparent)]"></div></div>
+    <div id="root"></div>
+    <script type="text/babel">
+        const { AnimatePresence, motion } = Motion;
+
+        const demos = [
+            {
+                title: 'Prompt Playground',
+                description: 'A space to experiment with different prompts and see how the model responds.',
+            },
+            {
+                title: 'AI Agent Demo',
+                description: 'An interactive demo of an AI agent performing a complex task.',
+            },
+            {
+                title: 'LangGraph Visualizer',
+                description: 'A tool to visualize the flow of a LangGraph agent.',
+            },
+            {
+                title: 'MCP Explorer',
+                description: 'A tool to explore the Model Context Protocol.',
+            },
+            {
+                title: 'LLM Comparison',
+                description: 'A tool to compare the performance of different LLMs.',
+            },
+            {
+                title: 'Embeddings Explorer',
+                description: 'A tool to explore and visualize embeddings.',
+            },
+            {
+                title: 'RAG Playground',
+                description: 'A playground to experiment with different RAG configurations.',
+            },
+        ];
+
+        function Lab() {
+            return (
+                <Layout>
+                    <div className="container mx-auto px-4 py-16">
+                        <motion.h1
+                            className="text-4xl md:text-6xl font-bold text-center mb-12"
+                            initial={{ opacity: 0, y: -50 }}
+                            animate={{ opacity: 1, y: 0 }}
+                            transition={{ duration: 0.8 }}
+                        >
+                            AI Lab
+                        </motion.h1>
+
+                        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                            {demos.map((demo, index) => (
+                                <motion.div
+                                    key={demo.title}
+                                    className="bg-white/10 backdrop-blur-lg rounded-lg shadow-lg p-6"
+                                    initial={{ opacity: 0, y: 50 }}
+                                    animate={{ opacity: 1, y: 0 }}
+                                    transition={{ duration: 0.5, delay: index * 0.1 }}
+                                >
+                                    <h2 className="text-2xl font-bold mb-2">{demo.title}</h2>
+                                    <p className="text-gray-400">{demo.description}</p>
+                                </motion.div>
+                            ))}
+                        </div>
+                    </div>
+                </Layout>
+            )
+        }
+
+        ReactDOM.render(<Lab />, document.getElementById('root'));
+    </script>
+</body>
+</html>

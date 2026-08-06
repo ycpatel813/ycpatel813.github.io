@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Resume of Yogesh Patel, an AI Engineer and Full Stack Engineer." />
+    <title>Resume | Yogesh Patel</title>
+    <link href="css/tailwind.css" rel="stylesheet">
+    <script src="https://unpkg.com/react@17/umd/react.development.js"></script>
+    <script src="https://unpkg.com/react-dom@17/umd/react-dom.development.js"></script>
+    <script src="https://unpkg.com/framer-motion@10.16.4/dist/framer-motion.js"></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+    <script src="js/ai.js"></script>
+    <script src="js/layout.js"></script>
+</head>
+<body class="bg-black text-white font-sans">
+    <div class="absolute inset-0 -z-10 h-full w-full bg-white bg-[linear-gradient(to_right,#f0f0f0_1px,transparent_1px),linear-gradient(to_bottom,#f0f0f0_1px,transparent_1px)] bg-[size:6rem_4rem]"><div class="absolute bottom-0 left-0 right-0 top-0 bg-[radial-gradient(circle_800px_at_100%_200px,#d5c5ff,transparent)]"></div></div>
+    <div id="root"></div>
+    <script type="text/babel">
+        const { AnimatePresence, motion } = Motion;
+
+        function Resume() {
+            return (
+                <Layout>
+                    <div className="container mx-auto px-4 py-16 text-center">
+                        <motion.h1
+                            className="text-4xl md:text-6xl font-bold mb-4"
+                            initial={{ opacity: 0, y: -50 }}
+                            animate={{ opacity: 1, y: 0 }}
+                            transition={{ duration: 0.8 }}
+                        >
+                            My Resume
+                        </motion.h1>
+                        <motion.p
+                            className="text-lg md:text-xl max-w-2xl mx-auto mb-12"
+                            initial={{ opacity: 0, y: 50 }}
+                            animate={{ opacity: 1, y: 0 }}
+                            transition={{ duration: 0.8, delay: 0.2 }}
+                        >
+                            You can download my resume as a PDF file.
+                        </motion.p>
+                        <a href="resume.pdf" target="_blank" rel="noopener noreferrer" className="bg-white/10 backdrop-blur-lg text-white font-semibold py-3 px-6 rounded-lg shadow-lg hover:bg-white/20 transition-colors">Download Resume</a>
+                    </div>
+                </Layout>
+            )
+        }
+
+        ReactDOM.render(<Resume />, document.getElementById('root'));
+    </script>
+</body>
+</html>

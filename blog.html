@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="AI Engineer and Full Stack Engineer with 15+ years of experience building intelligent software, AI agents, LLM applications, cloud-native systems, and scalable developer platforms." />
+  <title>Blog | Yogesh Patel</title>
+  <link href="css/tailwind.css" rel="stylesheet">
+  <script src="https://unpkg.com/react@17/umd/react.development.js"></script>
+  <script src="https://unpkg.com/react-dom@17/umd/react-dom.development.js"></script>
+  <script src="https://unpkg.com/framer-motion@10.16.4/dist/framer-motion.js"></script>
+  <script src="https://unpkg.com/framer-motion@10.16.4/dist/framer-motion.js"></script>
+  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+  <script src="js/ai.js"></script>
+  <script src="js/layout.js"></script>
+</head>
+<body class="bg-black text-white font-sans">
+  <div class="absolute inset-0 -z-10 h-full w-full bg-white bg-[linear-gradient(to_right,#f0f0f0_1px,transparent_1px),linear-gradient(to_bottom,#f0f0f0_1px,transparent_1px)] bg-[size:6rem_4rem]"><div class="absolute bottom-0 left-0 right-0 top-0 bg-[radial-gradient(circle_800px_at_100%_200px,#d5c5ff,transparent)]"></div></div>
+  <div id="root"></div>
+  <script type="text/babel">
+    const { AnimatePresence, motion } = Motion;
+
+    const posts = [
+      {
+        slug: 'growth-through-remote-teams',
+        title: 'Growth Through Remote-First Engineering Teams',
+        description: 'Best practices for remote-first engineering teams and distributed product delivery.',
+        date: '2023-10-26',
+      },
+      {
+        slug: 'modern-web-apps',
+        title: 'Building Modern Web Apps That Scale',
+        description: 'A guide to building modern web applications with React, TypeScript, and cloud-native architecture.',
+        date: '2023-09-15',
+      },
+    ];
+
+    function Blog() {
+      return (
+        <Layout>
+            <div className="container mx-auto px-4 py-16">
+            <motion.h1 
+                className="text-4xl md:text-6xl font-bold text-center mb-12"
+                initial={{ opacity: 0, y: -50 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.8 }}
+            >
+                Blog
+            </motion.h1>
+
+            <div className="space-y-8">
+                {posts.map((post, index) => (
+                <motion.div 
+                    key={post.slug}
+                    className="bg-white/10 backdrop-blur-lg rounded-lg shadow-lg p-6"
+                    initial={{ opacity: 0, y: 50 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ duration: 0.5, delay: index * 0.1 }}
+                >
+                    <h2 className="text-3xl font-bold mb-2">{post.title}</h2>
+                    <p className="text-gray-400 mb-4">{post.description}</p>
+                    <a href={`blog/${post.slug}.html`} className="text-purple-400 hover:text-purple-300">Read More</a>
+                    <p className="text-gray-500 text-sm mt-4">{post.date}</p>
+                </motion.div>
+                ))}
+            </div>
+            </div>
+        </Layout>
+      )
+    }
+
+    ReactDOM.render(<Blog />, document.getElementById('root'));
+  </script>
+</body>
+</html>

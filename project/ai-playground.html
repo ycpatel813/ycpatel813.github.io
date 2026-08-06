@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="A platform for experimenting with various AI models and techniques." />
+    <title>AI Playground | Yogesh Patel</title>
+    <link href="../css/tailwind.css" rel="stylesheet">
+    <script src="https://unpkg.com/react@17/umd/react.development.js"></script>
+    <script src="https://unpkg.com/react-dom@17/umd/react-dom.development.js"></script>
+    <script src="https://unpkg.com/framer-motion@10.16.4/dist/framer-motion.js"></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+    <script src="../js/ai.js"></script>
+    <script src="../js/layout.js"></script>
+</head>
+<body class="bg-black text-white font-sans">
+    <div class="absolute inset-0 -z-10 h-full w-full bg-white bg-[linear-gradient(to_right,#f0f0f0_1px,transparent_1px),linear-gradient(to_bottom,#f0f0f0_1px,transparent_1px)] bg-[size:6rem_4rem]"><div class="absolute bottom-0 left-0 right-0 top-0 bg-[radial-gradient(circle_800px_at_100%_200px,#d5c5ff,transparent)]"></div></div>
+    <div id="root"></div>
+    <script type="text/babel">
+        const { AnimatePresence, motion } = Motion;
+
+        const project = {
+            title: 'AI Playground',
+            problem: 'Engineers and researchers need a simple way to experiment with different AI models without complex setup.',
+            solution: 'A web-based platform that provides a simple interface to interact with various open-source and proprietary AI models. Users can compare and contrast the outputs of different models for a given prompt.',
+            techStack: ['React', 'Node.js', 'Docker', 'OpenAI API', 'Hugging Face'],
+            features: ['Side-by-side model comparison', 'Prompt history', 'Export results', 'Shareable links'],
+            lessonsLearned: 'The importance of a clean and intuitive user interface in a technical product. The challenges of managing and scaling a service that interacts with multiple third-party APIs.',
+            github: 'https://github.com/ycpatel813/ai-playground',
+            liveDemo: 'https://ai-playground.example.com',
+            image: '../images/port/1.jpg',
+            architectureDiagram: '../images/arch-placeholder.png'
+        };
+
+        function ProjectPage() {
+            return (
+                <Layout>
+                    <div className="container mx-auto px-4 py-16">
+                        <motion.h1
+                            className="text-4xl md:text-6xl font-bold text-center mb-12"
+                            initial={{ opacity: 0, y: -50 }}
+                            animate={{ opacity: 1, y: 0 }}
+                            transition={{ duration: 0.8 }}
+                        >
+                            {project.title}
+                        </motion.h1>
+
+                        <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+                            <div>
+                                <img src={project.image} alt={project.title} className="w-full h-auto rounded-lg shadow-lg" />
+                                <h3 className="text-2xl font-bold mt-8 mb-4">Architecture</h3>
+                                <img src={project.architectureDiagram} alt="Architecture Diagram" className="w-full h-auto rounded-lg shadow-lg bg-white/10 p-4" />
+                            </div>
+                            <div>
+                                <h3 className="text-2xl font-bold mb-4">Problem</h3>
+                                <p className="text-gray-400 mb-8">{project.problem}</p>
+
+                                <h3 className="text-2xl font-bold mb-4">Solution</h3>
+                                <p className="text-gray-400 mb-8">{project.solution}</p>
+
+                                <h3 className="text-2xl font-bold mb-4">Tech Stack</h3>
+                                <div className="flex flex-wrap gap-2 mb-8">
+                                    {project.techStack.map(tech => <span key={tech} className="bg-purple-500/20 text-purple-300 text-sm font-semibold px-2.5 py-0.5 rounded-full">{tech}</span>)}
+                                </div>
+
+                                <h3 className="text-2xl font-bold mb-4">Features</h3>
+                                <ul className="list-disc list-inside text-gray-400 mb-8">
+                                    {project.features.map(feature => <li key={feature}>{feature}</li>)}
+                                </ul>
+
+                                <h3 className="text-2xl font-bold mb-4">Lessons Learned</h3>
+                                <p className="text-gray-400 mb-8">{project.lessonsLearned}</p>
+
+                                <div className="flex space-x-4">
+                                    <a href={project.github} target="_blank" rel="noopener noreferrer" className="bg-white/10 backdrop-blur-lg text-white font-semibold py-2 px-4 rounded-lg shadow-lg hover:bg-white/20 transition-colors">GitHub</a>
+                                    <a href={project.liveDemo} target="_blank" rel="noopener noreferrer" className="bg-white/10 backdrop-blur-lg text-white font-semibold py-2 px-4 rounded-lg shadow-lg hover:bg-white/20 transition-colors">Live Demo</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </Layout>
+            )
+        }
+
+        ReactDOM.render(<ProjectPage />, document.getElementById('root'));
+    </script>
+</body>
+</html>

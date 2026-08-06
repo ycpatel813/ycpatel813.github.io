@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Open source projects by Yogesh Patel, an AI Engineer and Full Stack Engineer." />
+    <title>Open Source | Yogesh Patel</title>
+    <link href="css/tailwind.css" rel="stylesheet">
+    <script src="https://unpkg.com/react@17/umd/react.development.js"></script>
+    <script src="https://unpkg.com/react-dom@17/umd/react-dom.development.js"></script>
+    <script src="https://unpkg.com/framer-motion@10.16.4/dist/framer-motion.js"></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+    <script src="js/ai.js"></script>
+    <script src="js/layout.js"></script>
+</head>
+<body class="bg-black text-white font-sans">
+    <div class="absolute inset-0 -z-10 h-full w-full bg-white bg-[linear-gradient(to_right,#f0f0f0_1px,transparent_1px),linear-gradient(to_bottom,#f0f0f0_1px,transparent_1px)] bg-[size:6rem_4rem]"><div class="absolute bottom-0 left-0 right-0 top-0 bg-[radial-gradient(circle_800px_at_100%_200px,#d5c5ff,transparent)]"></div></div>
+    <div id="root"></div>
+    <script type="text/babel">
+        const { AnimatePresence, motion } = Motion;
+
+        const repos = [
+            {
+                name: 'hermes-agent',
+                description: 'An autonomous AI agent for complex task execution.',
+                language: 'Python',
+                stars: 123,
+                lastUpdate: '2023-10-26',
+                topics: ['ai-agent', 'langchain', 'openai'],
+            },
+            {
+                name: 'rag-platform',
+                description: 'A platform for building and deploying Retrieval-Augmented Generation systems.',
+                language: 'TypeScript',
+                stars: 456,
+                lastUpdate: '2023-10-20',
+                topics: ['rag', 'llm', 'vector-database'],
+            },
+            {
+                name: 'developer-toolkit',
+                description: 'A collection of tools and utilities for developers.',
+                language: 'JavaScript',
+                stars: 789,
+                lastUpdate: '2023-09-01',
+                topics: ['developer-tools', 'cli', 'automation'],
+            },
+        ];
+
+        function OpenSource() {
+            return (
+                <Layout>
+                    <div className="container mx-auto px-4 py-16">
+                        <motion.h1
+                            className="text-4xl md:text-6xl font-bold text-center mb-12"
+                            initial={{ opacity: 0, y: -50 }}
+                            animate={{ opacity: 1, y: 0 }}
+                            transition={{ duration: 0.8 }}
+                        >
+                            Open Source
+                        </motion.h1>
+
+                        <div className="space-y-8">
+                            {repos.map((repo, index) => (
+                                <motion.div
+                                    key={repo.name}
+                                    className="bg-white/10 backdrop-blur-lg rounded-lg shadow-lg p-6"
+                                    initial={{ opacity: 0, y: 50 }}
+                                    animate={{ opacity: 1, y: 0 }}
+                                    transition={{ duration: 0.5, delay: index * 0.1 }}
+                                >
+                                    <h2 className="text-3xl font-bold mb-2">{repo.name}</h2>
+                                    <p className="text-gray-400 mb-4">{repo.description}</p>
+                                    <div className="flex items-center space-x-4 text-sm text-gray-500">
+                                        <span>{repo.language}</span>
+                                        <span>&#9733; {repo.stars}</span>
+                                        <span>Updated: {repo.lastUpdate}</span>
+                                    </div>
+                                    <div className="mt-4">
+                                        {repo.topics.map(topic => <span key={topic} className="inline-block bg-purple-500/20 text-purple-300 text-xs font-semibold mr-2 px-2.5 py-0.5 rounded-full">{topic}</span>)}
+                                    </div>
+                                </motion.div>
+                            ))}
+                        </div>
+                    </div>
+                </Layout>
+            )
+        }
+
+        ReactDOM.render(<OpenSource />, document.getElementById('root'));
+    </script>
+</body>
+</html>
