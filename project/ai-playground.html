@@ -29,7 +29,6 @@
             github: 'https://github.com/ycpatel813/ai-playground',
             liveDemo: 'https://ai-playground.example.com',
             image: '../images/port/1.jpg',
-            architectureDiagram: '../images/arch-placeholder.png'
         };
 
         function ProjectPage() {
@@ -48,8 +47,6 @@
                         <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
                             <div>
                                 <img src={project.image} alt={project.title} className="w-full h-auto rounded-lg shadow-lg" />
-                                <h3 className="text-2xl font-bold mt-8 mb-4">Architecture</h3>
-                                <img src={project.architectureDiagram} alt="Architecture Diagram" className="w-full h-auto rounded-lg shadow-lg bg-white/10 p-4" />
                             </div>
                             <div>
                                 <h3 className="text-2xl font-bold mb-4">Problem</h3>

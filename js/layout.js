@@ -30,7 +30,7 @@ main{min-height:70vh;overflow-wrap:anywhere}
 `}</style>
 <a className="brand" href="/"><b aria-hidden="true">&lt;/&gt;</b> Yogesh Patel</a>
 <button className="menu" aria-expanded={open} onClick={()=>toggle(!open)}>Menu</button>
-<nav className={open?"open":""}><a href="/about.html">About</a><a href="/projects.html">Projects</a><a href="/blog.html">Blog</a><a href="/work-with-me.html">Work with me</a><a href="/contact.html">Contact ↗</a></nav>
+<nav className={open?"open":""}><a href="/about.html">About</a><a href="/projects.html">Projects</a><a href="/blog.html">Blog</a><a href="/contact.html">Contact ↗</a></nav>
 </header>
 }
 function Footer(){
