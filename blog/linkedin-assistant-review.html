@@ -42,13 +42,13 @@ blockquote{border-left:3px solid #65f2d0}
 <p>Give a writing assistant the sentence “Contributed to an automated mobile build workflow” and ask it to sound more senior. It might come back with “Led a team that cut release time by 60%.” That sentence adds three claims. Who led the work? Was a team involved? Where did the 60% come from?</p>
 <p>The first sentence comes from my own CV. The second is a deliberately bad example. While prototyping a LinkedIn profile assistant, I’ve been exploring how to catch that kind of change before a polished draft reaches a profile.</p>
 <h2>Start with the smallest verifiable claim</h2>
-<p>My experience at Streebo gives the assistant enough detail to improve the original sentence. The workflow generated Android APKs and iOS IPAs. A reader learns more when the draft names those outputs.</p>
+<p>When I worked on mobile build automation, the workflow generated Android APKs and iOS IPAs. Those two details tell a reader what the automation produced without overstating my role.</p>
 <blockquote>Contributed to a mobile build workflow that automatically generated Android APK and iOS IPA packages.</blockquote>
 <p>I’d keep “contributed” until I can describe exactly which part I owned. A useful follow-up question would be “Which step did you implement, and what did the release team do manually before that?” Even without a metric, that answer could make the bullet more informative.</p>
 <h2>Give the reviewer something to inspect</h2>
 <p>For a JavaScript or TypeScript prototype, I’d ask the model to return a structured draft. Here’s a simplified example of what the review screen could consume.</p>
 <pre><code>{
-  "source": "Streebo / mobile builds",
+  "source": "CV / mobile build automation",
   "supported": ["Android APK", "iOS IPA", "automation"],
   "needsConfirmation": ["ownership", "time saved"],
   "status": "awaiting_review",
@@ -60,6 +60,6 @@ blockquote{border-left:3px solid #65f2d0}
 <p>I’d store the current revision with the workflow state in Redis. The service would compare the submitted revision with the stored one and record approval in the same atomic operation. If they differ, it would return the latest draft for another review. Any edit would clear the previous approval.</p>
 <p>That two-tab scenario is the first test I’d run. A reviewer should always be able to answer one question with confidence. Which exact words did I approve?</p>
 <hr><a href="/blog/debugging-search-filters.html">Read next → Why a search filter can show the right count and the wrong results</a>
-</article></main><footer>© 2026 Yogesh Patel<a href="https://www.linkedin.com/in/yogeshpatel811/">LinkedIn ↗</a><a download href="/Yogesh_Patel_CV.pdf">Download CV ↓</a></footer>
+</article></main><footer>Yogesh Patel<a href="https://www.linkedin.com/in/yogeshpatel811/">LinkedIn ↗</a><a download href="/Yogesh_Patel_CV.pdf">Download CV ↓</a></footer>
 <script>const menu=document.querySelector('.menu');menu.onclick=()=>menu.setAttribute('aria-expanded',document.querySelector('nav').classList.toggle('open'))</script>
 </body></html>

@@ -34,7 +34,7 @@ main{min-height:70vh;overflow-wrap:anywhere}
 </header>
 }
 function Footer(){
- return <footer>© 2026 Yogesh Patel<a href="https://www.linkedin.com/in/yogeshpatel811/">LinkedIn ↗</a><a download href="/Yogesh_Patel_CV.pdf">Download CV ↓</a></footer>
+ return <footer>Yogesh Patel<a href="https://www.linkedin.com/in/yogeshpatel811/">LinkedIn ↗</a><a download href="/Yogesh_Patel_CV.pdf">Download CV ↓</a></footer>
 }
 function Layout({ children }) {
     const [isChatOpen, setIsChatOpen] = React.useState(false);

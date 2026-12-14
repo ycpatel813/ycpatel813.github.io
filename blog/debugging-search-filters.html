@@ -40,7 +40,7 @@ blockquote{border-left:3px solid #65f2d0}
 <main><article><a href="/blog.html">← All articles</a>
 <h1>Why a search filter can show the right count and the wrong results</h1><small>Yogesh Patel · <time datetime="2026-12-14">14 December 2026</time></small>
 <p>Imagine selecting “Open” on a dashboard. The counter says two. The table has two rows. One of them is closed.</p>
-<p>My work at Musikaar spans React and Redux, REST services and Elasticsearch queries. When a filter looks wrong, I like to trace one small example through all three layers. Here’s a fictional build dashboard that illustrates why checking the count alone can miss a bug.</p>
+<p>I’ve built search features that connect React and Redux to REST services and Elasticsearch. When a filter looks wrong, I like to trace one small example through all three layers. Here’s a fictional build dashboard that illustrates why checking the count alone can miss a bug.</p>
 <h2>Pick records that expose the mistake</h2>
 <pre><code>Build    Status    Platform
 B-17     open      Android
@@ -68,6 +68,6 @@ B-19     open      iOS</code></pre>
 expect(ids).toEqual(["B-17", "B-19"])</code></pre>
 <p>Then I’d repeat the test with the responses arriving in reverse order. If only that version fails, I’d check how the UI decides which response belongs to the current selection. Three records and two requests are enough to narrow the investigation.</p>
 <hr><a href="/blog/linkedin-assistant-review.html">Read next → What a LinkedIn writing assistant should ask before it rewrites your CV</a>
-</article></main><footer>© 2026 Yogesh Patel<a href="https://www.linkedin.com/in/yogeshpatel811/">LinkedIn ↗</a><a download href="/Yogesh_Patel_CV.pdf">Download CV ↓</a></footer>
+</article></main><footer>Yogesh Patel<a href="https://www.linkedin.com/in/yogeshpatel811/">LinkedIn ↗</a><a download href="/Yogesh_Patel_CV.pdf">Download CV ↓</a></footer>
 <script>const menu=document.querySelector('.menu');menu.onclick=()=>menu.setAttribute('aria-expanded',document.querySelector('nav').classList.toggle('open'))</script>
 </body></html>
