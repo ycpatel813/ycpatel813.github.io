@@ -9,3 +9,4 @@ function getResponse(query) {
     query = query.toLowerCase();
     return responses[query] || responses["default"];
 }
+
